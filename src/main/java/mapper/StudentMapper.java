@@ -2,17 +2,14 @@ package mapper;
 
 import domain.Student;
 import dto.StudentDTO;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-import java.util.List;
-import java.util.stream.Collectors;
+@Mapper
+public interface StudentMapper {
 
-public class StudentMapper {
+    StudentMapper INSTANCE = Mappers.getMapper(StudentMapper.class);
 
-    public static StudentDTO toStudentDTO(Student student) {
-        return new StudentDTO(student.getId(), student.getFirstname(), student.getLastname());
-    }
+    StudentDTO toStudentDTO(Student student);
 
-    public static List<StudentDTO> toStudentDTO(List<Student> students) {
-        return students.stream().map(StudentMapper::toStudentDTO).collect(Collectors.toList());
-    }
 }

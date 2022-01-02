@@ -9,9 +9,13 @@ import java.io.Serializable;
 @Data
 public class Student implements Serializable {
 
-    private String id;
+    private int id;
+    private String number;
     private String firstname;
     private String lastname;
+    private String email;
+    private String major;
     private String password;
+    private int level;
 
 }
